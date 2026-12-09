@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-qtm-black: #08090B;
+  --color-qtm-graphite: #14161A;
+  --color-qtm-mineral: #8C8578;
+  --color-qtm-bone: #F3F0EA;
+  --color-qtm-brass: #B08D57;
+}
+
+:root {
+  --qtm-black: #08090B;
+  --qtm-graphite: #14161A;
+  --qtm-mineral: #8C8578;
+  --qtm-bone: #F3F0EA;
+  --qtm-brass: #B08D57;
+}
+
+html {
+  background-color: var(--qtm-black);
+  color: var(--qtm-bone);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--qtm-black);
+  color: var(--qtm-bone);
+  overflow-x: hidden;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #272a31;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b08d57;
+}
+
+/* Cinematic subtle film grain via inline SVG turbulence */
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(8, 9, 11, 0) 46%,
+    rgba(8, 9, 11, 0.55) 82%,
+    rgba(8, 9, 11, 0.92) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cinema-grain {
+    display: none;
+  }
+}
