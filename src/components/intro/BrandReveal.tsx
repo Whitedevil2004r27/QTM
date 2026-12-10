@@ -20,7 +20,7 @@ export function BrandReveal({ visible, isSceneSix }: BrandRevealProps) {
         scale: visible ? 1 : 0.975,
       }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className={`pointer-events-none fixed inset-0 z-20 flex flex-col items-center justify-center px-6 text-center ${
+      className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center ${
         visible ? "visible" : "invisible"
       }`}
     >

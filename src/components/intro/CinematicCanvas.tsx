@@ -13,6 +13,7 @@ import type { IntroTimelineRef } from "@/types/intro";
 interface CinematicCanvasProps {
   timelineRef: React.RefObject<IntroTimelineRef>;
   dpr: [number, number];
+  isActive: boolean;
   transformParticleCount: number;
   ambientDustCount: number;
   onLoadProgress: (progress: number, done: boolean) => void;
@@ -135,6 +136,7 @@ function CameraRig({
 export default function CinematicCanvas({
   timelineRef,
   dpr,
+  isActive,
   transformParticleCount,
   ambientDustCount,
   onLoadProgress,
@@ -144,6 +146,7 @@ export default function CinematicCanvas({
   return (
     <Canvas
       dpr={dpr}
+      frameloop={isActive ? "always" : "never"}
       camera={{ position: [0, 7.0, 26.5], fov: 44, near: 0.1, far: 160 }}
       gl={{
         antialias: true,

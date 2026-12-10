@@ -26,7 +26,7 @@ export function IntroNavigation({
         y: visible ? 0 : 22,
       }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 bottom-[13vh] sm:bottom-[15vh] z-30 flex flex-col items-center px-6 ${
+      className={`absolute inset-x-0 bottom-[13vh] sm:bottom-[15vh] z-30 flex flex-col items-center px-6 ${
         visible ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -71,6 +71,7 @@ interface IntroHudProps {
   activeScene: SceneIndex;
   isMobile: boolean;
   mobilePlaying: boolean;
+  onSkipIntro: () => void;
   onReplayIntro: () => void;
   onSelectScene: (index: SceneIndex) => void;
   onToggleMobilePlay: () => void;
@@ -82,6 +83,7 @@ export function IntroHud({
   activeScene,
   isMobile,
   mobilePlaying,
+  onSkipIntro,
   onReplayIntro,
   onSelectScene,
   onToggleMobilePlay,
@@ -93,8 +95,8 @@ export function IntroHud({
 
   return (
     <>
-      {/* Top Bar: Brand Micro-Mark + Replay */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 py-4 sm:px-9 sm:py-6">
+      {/* Top Bar: Brand Micro-Mark + Skip / Replay */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 py-4 sm:px-9 sm:py-6">
         <div
           className={`shrink-0 transition-opacity duration-500 ${
             showMinimalCornerMark ? "opacity-100" : "opacity-0"
@@ -106,6 +108,16 @@ export function IntroHud({
         </div>
 
         <div className="pointer-events-auto flex shrink-0 items-center gap-2 sm:gap-3.5">
+          {!isEndScene && (
+            <button
+              type="button"
+              onClick={onSkipIntro}
+              data-testid="btn-skip-intro"
+              className="shrink-0 whitespace-nowrap border border-[#8C8578]/35 bg-[#14161A]/75 px-2.5 py-1.5 font-mono text-[9px] tracking-[0.16em] text-[#F3F0EA]/90 uppercase backdrop-blur-md transition-colors hover:border-[#B08D57] hover:text-[#B08D57] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B08D57] sm:px-3.5 sm:text-[10px] sm:tracking-[0.24em]"
+            >
+              SKIP INTRO →
+            </button>
+          )}
           {isEndScene && (
             <button
               type="button"
@@ -122,7 +134,7 @@ export function IntroHud({
       {/* Desktop Right-Edge Chapter Rail */}
       <nav
         aria-label="Story chapters"
-        className="pointer-events-auto fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex"
+        className="pointer-events-auto absolute right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex"
       >
         {SCENE_DEFINITIONS.map((scene) => {
           const active = scene.index === activeScene;
@@ -158,7 +170,7 @@ export function IntroHud({
 
       {/* Mobile Non-Scroll Guided Playback Bar */}
       {isMobile && (
-        <div className="pointer-events-auto fixed inset-x-4 bottom-4 z-40 flex items-center justify-between border border-[#8C8578]/25 bg-[#08090B]/85 px-3.5 py-2 backdrop-blur-md md:hidden">
+        <div className="pointer-events-auto absolute inset-x-4 bottom-4 z-40 flex items-center justify-between border border-[#8C8578]/25 bg-[#08090B]/85 px-3.5 py-2 backdrop-blur-md md:hidden">
           <button
             type="button"
             onClick={onPrevScene}

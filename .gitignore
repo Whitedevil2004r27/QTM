@@ -6,3 +6,5 @@ build/
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+logs/
+homepage-hero/

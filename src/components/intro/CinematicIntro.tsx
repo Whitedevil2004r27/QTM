@@ -17,7 +17,6 @@ import { LoadingScreen } from "@/components/intro/LoadingScreen";
 import { BrandReveal } from "@/components/intro/BrandReveal";
 import { IntroHud, IntroNavigation } from "@/components/intro/IntroNavigation";
 import { WebGLFallback } from "@/components/intro/WebGLFallback";
-import { NextSectionThreshold } from "@/components/intro/NextSectionThreshold";
 import type {
   IntroTimelineRef,
   SceneIndex,
@@ -65,6 +64,7 @@ export function CinematicIntro() {
     useState<TransformationStage>("EXTRACTION");
   const [fallbackProgress, setFallbackProgress] = useState(0);
   const [mobilePlaying, setMobilePlaying] = useState(false);
+  const [introInView, setIntroInView] = useState(true);
 
   // Initialize environment detection & WebGL check on client mount
   useEffect(() => {
@@ -236,6 +236,11 @@ export function CinematicIntro() {
     [syncDiscreteState]
   );
 
+  const handleSkipIntro = useCallback(() => {
+    setMobilePlaying(false);
+    jumpToProgress(0.97);
+  }, [jumpToProgress]);
+
   const handleReplayIntro = useCallback(() => {
     virtualProgressRef.current = 0;
     userScrolledRef.current = false;
@@ -252,6 +257,27 @@ export function CinematicIntro() {
       setMobilePlaying(true);
     }
   }, [syncDiscreteState]);
+
+  // Pause 3D render loop when scrolled past Step 01, and listen for Step 02 Replay events
+  useEffect(() => {
+    const runway = runwayRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (runway && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => setIntroInView(entry.isIntersecting),
+        { threshold: 0.01 }
+      );
+      observer.observe(runway);
+    }
+
+    const onReplayEvent = () => handleReplayIntro();
+    window.addEventListener("qtm:replay-intro", onReplayEvent);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("qtm:replay-intro", onReplayEvent);
+    };
+  }, [handleReplayIntro]);
 
   const handleSelectScene = useCallback(
     (index: SceneIndex) => {
@@ -306,6 +332,7 @@ export function CinematicIntro() {
             <CinematicCanvas
               timelineRef={timelineRef}
               dpr={deviceTier.dpr}
+              isActive={introInView}
               transformParticleCount={deviceTier.transformParticleCount}
               ambientDustCount={deviceTier.ambientDustCount}
               onLoadProgress={handleLoadProgress}
@@ -323,13 +350,13 @@ export function CinematicIntro() {
           ) : null}
 
           {/* Atmospheric Film Grain + Vignette */}
-          <div className="cinema-vignette pointer-events-none fixed inset-0 z-10" />
-          <div className="cinema-grain pointer-events-none fixed inset-0 z-10 opacity-[0.03]" />
+          <div className="cinema-vignette pointer-events-none absolute inset-0 z-10" />
+          <div className="cinema-grain pointer-events-none absolute inset-0 z-10 opacity-[0.03]" />
 
           {/* Editorial Narrative Overlays — Scenes 01 to 04 */}
           {webglStatus === "supported" && (
             <div
-              className={`pointer-events-none fixed inset-0 z-20 flex flex-col justify-end px-6 pb-24 sm:px-14 sm:pb-16 ${
+              className={`pointer-events-none absolute inset-0 z-20 flex flex-col justify-end px-6 pb-24 sm:px-14 sm:pb-16 ${
                 activeScene < 4
                   ? "bg-gradient-to-t from-[#08090B]/90 via-[#08090B]/20 via-30% to-transparent"
                   : ""
@@ -453,11 +480,12 @@ export function CinematicIntro() {
             </>
           )}
 
-          {/* Persistent Minimal HUD, Replay & Mobile Controls */}
+          {/* Persistent Minimal HUD, Skip Intro, Replay & Mobile Controls */}
           <IntroHud
             activeScene={activeScene}
             isMobile={deviceTier.isMobile}
             mobilePlaying={mobilePlaying}
+            onSkipIntro={handleSkipIntro}
             onReplayIntro={handleReplayIntro}
             onSelectScene={handleSelectScene}
             onToggleMobilePlay={() => setMobilePlaying((v) => !v)}
@@ -466,8 +494,6 @@ export function CinematicIntro() {
           />
         </div>
       </div>
-
-      <NextSectionThreshold onReplayIntro={handleReplayIntro} />
     </>
   );
 }
