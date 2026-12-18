@@ -9,7 +9,7 @@ import { HOMEPAGE_NAV_LINKS } from "@/data/qtm";
 interface HomepageNavbarProps {
   onOpenEnquiry: () => void;
   onReplayIntro?: () => void;
-  mode?: "home" | "about";
+  mode?: "home" | "about" | "minerals" | "industries";
 }
 
 export function HomepageNavbar({
@@ -17,18 +17,26 @@ export function HomepageNavbar({
   onReplayIntro,
   mode = "home",
 }: HomepageNavbarProps) {
-  const isAboutPage = mode === "about";
-  const [visible, setVisible] = useState(isAboutPage);
+  const isSubpage = mode !== "home";
+  const subpageActiveId =
+    mode === "about"
+      ? "about"
+      : mode === "minerals"
+      ? "minerals"
+      : "industries";
+  const [visible, setVisible] = useState(isSubpage);
   const [solidBg, setSolidBg] = useState(false);
-  const [activeId, setActiveId] = useState<string>(isAboutPage ? "about" : "explore-qtm");
+  const [activeId, setActiveId] = useState<string>(
+    isSubpage ? subpageActiveId : "explore-qtm"
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const updateScrollState = () => {
-      if (isAboutPage) {
+      if (isSubpage) {
         setVisible(true);
         setSolidBg(window.scrollY > 72);
-        setActiveId("about");
+        setActiveId(subpageActiveId);
         return;
       }
 
@@ -43,13 +51,15 @@ export function HomepageNavbar({
       // Transparent over hero -> dark translucent surface once scrolled past upper hero
       setSolidBg(heroTop <= -100);
 
-      // Determine active nav anchor
+      // Determine active nav anchor closest to the top of viewport regardless of DOM order
       let current = "explore-qtm";
+      let bestTop = -Infinity;
       for (const link of HOMEPAGE_NAV_LINKS) {
         const section = document.getElementById(link.id);
         if (!section) continue;
         const rect = section.getBoundingClientRect();
-        if (rect.top <= 180) {
+        if (rect.top <= 200 && rect.top > bestTop) {
+          bestTop = rect.top;
           current = link.id;
         }
       }
@@ -63,7 +73,7 @@ export function HomepageNavbar({
       window.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-  }, [isAboutPage]);
+  }, [isSubpage, subpageActiveId]);
 
   const scrollToSection = (id: string) => {
     const wasMobileOpen = mobileOpen;
@@ -110,7 +120,7 @@ export function HomepageNavbar({
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-10">
         {/* Left: Official QTM Logo */}
-        {isAboutPage ? (
+        {isSubpage ? (
           <Link
             href="/#explore-qtm"
             data-testid="nav-logo-home"
@@ -173,7 +183,35 @@ export function HomepageNavbar({
               );
             }
 
-            if (isAboutPage) {
+            if (item.id === "minerals") {
+              return (
+                <Link
+                  key={item.id}
+                  href="/minerals"
+                  data-testid="nav-link-minerals"
+                  className={linkClass}
+                >
+                  {item.label}
+                  {underline}
+                </Link>
+              );
+            }
+
+            if (item.id === "industries") {
+              return (
+                <Link
+                  key={item.id}
+                  href="/industries"
+                  data-testid="nav-link-industries"
+                  className={linkClass}
+                >
+                  {item.label}
+                  {underline}
+                </Link>
+              );
+            }
+
+            if (isSubpage) {
               return (
                 <Link
                   key={item.id}
@@ -272,7 +310,35 @@ export function HomepageNavbar({
                   );
                 }
 
-                if (isAboutPage) {
+                if (item.id === "minerals") {
+                  return (
+                    <Link
+                      key={item.id}
+                      href="/minerals"
+                      data-testid="mobile-nav-link-minerals"
+                      onClick={() => setMobileOpen(false)}
+                      className={mobileLinkClass}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                if (item.id === "industries") {
+                  return (
+                    <Link
+                      key={item.id}
+                      href="/industries"
+                      data-testid="mobile-nav-link-industries"
+                      onClick={() => setMobileOpen(false)}
+                      className={mobileLinkClass}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                if (isSubpage) {
                   return (
                     <Link
                       key={item.id}

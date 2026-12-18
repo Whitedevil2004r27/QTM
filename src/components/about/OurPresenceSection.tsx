@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { QTM_LOCATIONS } from "@/data/qtm";
 
 export function OurPresenceSection() {
@@ -36,7 +37,7 @@ export function OurPresenceSection() {
           </p>
         </motion.div>
 
-        {/* Cartographic Kutch Orientation Strip (No Fabricated Facility Imagery) */}
+        {/* Cartographic Kutch Orientation Strip (Geographic Schematic — Not Facility Imagery) */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,7 +49,7 @@ export function OurPresenceSection() {
             <span className="text-[#C9A468]">
               GEOGRAPHIC ORIENTATION · KUTCH DISTRICT, GUJARAT, INDIA
             </span>
-            <span className="text-[#8C8578]">VERIFIED OPERATIONS FOOTPRINT</span>
+            <span className="text-[#8C8578]">SCHEMATIC FOOTPRINT</span>
           </div>
 
           <div className="relative mt-6 overflow-hidden border border-[#F3F0EA]/10 bg-[#08090B]">
@@ -58,7 +59,6 @@ export function OurPresenceSection() {
               role="img"
               aria-label="Schematic orientation of Quantum Terra Minerals locations in Bhuj and Mamuara Village, Kutch, Gujarat"
             >
-              {/* Subtle Architectural Lat/Long Grid */}
               {[120, 240, 360, 480, 600, 720, 840].map((x) => (
                 <line
                   key={`v-${x}`}
@@ -84,7 +84,6 @@ export function OurPresenceSection() {
                 />
               ))}
 
-              {/* Subtle Topographic Geological Contour Arcs */}
               <path
                 d="M 40 230 Q 260 170 460 185 T 920 120"
                 fill="none"
@@ -108,7 +107,6 @@ export function OurPresenceSection() {
                 strokeWidth="1"
               />
 
-              {/* Connecting Corridor Line between Bhuj Office and Mamuara Processing Plant */}
               <line
                 x1="310"
                 y1="155"
@@ -179,7 +177,7 @@ export function OurPresenceSection() {
           </div>
         </motion.div>
 
-        {/* Two Verified Location Cards with Explicit Authentic-Photo Placeholders */}
+        {/* Two Verified Location Cards with Tasteful Illustrative Geological Context + Explicit Disclaimers */}
         <div className="mt-8 grid gap-px bg-[#F3F0EA]/10 lg:grid-cols-2">
           {QTM_LOCATIONS.map((loc, idx) => (
             <motion.article
@@ -193,37 +191,52 @@ export function OurPresenceSection() {
                 delay: idx * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col justify-between bg-[#08090B] p-8 sm:p-10"
+              className="group flex flex-col justify-between bg-[#08090B] p-7 sm:p-10"
             >
               <div>
-                {/* Authentic Facility / Office Photograph Placeholder */}
-                <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center border border-[#F3F0EA]/10 bg-[#101216] p-6 text-center">
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-4 top-4 h-3 w-3 border-l border-t border-[#B08D57]/50"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-4 top-4 h-3 w-3 border-r border-t border-[#B08D57]/50"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-[#B08D57]/50"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-[#B08D57]/50"
+                {/* Tasteful Geological / Mineral Context Visual (Explicitly Distinguished from Actual Facility Photos) */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#F3F0EA]/12 bg-[#0D0F13]">
+                  <Image
+                    src={loc.contextImage}
+                    alt={loc.contextImageAlt}
+                    fill
+                    className={`object-cover opacity-50 transition-transform duration-700 ease-out ${
+                      prefersReduced ? "" : "group-hover:scale-[1.03]"
+                    }`}
+                    sizes="(max-width: 1024px) 100vw, 48vw"
                   />
 
-                  <span className="font-mono text-[10px] tracking-[0.26em] text-[#C9A468] uppercase">
-                    {loc.regionLabel}
-                  </span>
-                  <p className="mt-3 font-mono text-[11px] tracking-[0.22em] text-[#8C8578] uppercase">
-                    {loc.placeholderLabel}
-                  </p>
-                  <p className="mt-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8C8578]/70 uppercase">
-                    RESERVED FOR AUTHENTIC QTM PHOTOGRAPHY
-                  </p>
+                  {/* Deep Atmospheric Vignette for High-Contrast Editorial Labels */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090B]/95 via-[#08090B]/45 to-[#08090B]/60" />
+
+                  {/* Brass Corner Registration Marks */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-4 top-4 h-3 w-3 border-l border-t border-[#C9A468]/65"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-[#C9A468]/65"
+                  />
+
+                  {/* Top Illustrative Context Tag */}
+                  <div className="absolute left-5 top-5 right-5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="border border-[#C9A468]/40 bg-[#08090B]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-[#C9A468] uppercase backdrop-blur-sm">
+                      {loc.contextBadge}
+                    </span>
+                  </div>
+
+                  {/* Bottom Explicit Non-Facility Disclaimer Strip */}
+                  <div className="absolute inset-x-0 bottom-0 border-t border-[#F3F0EA]/12 bg-[#08090B]/82 px-5 py-3.5 backdrop-blur-sm">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="font-mono text-[10px] tracking-[0.2em] text-[#F3F0EA]/90 uppercase">
+                        {loc.regionLabel}
+                      </span>
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-[#B5AEA1] uppercase">
+                        {loc.placeholderLabel}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Verified Location Details */}
@@ -241,42 +254,64 @@ export function OurPresenceSection() {
                     {loc.title}
                   </h3>
 
-                  <address className="mt-4 space-y-1 not-italic text-sm leading-relaxed text-[#D8D3C9]">
+                  {/* Properly Spaced Line-Broken Address */}
+                  <address
+                    data-testid={`location-address-${loc.id}`}
+                    className="mt-5 space-y-1.5 not-italic text-[15px] leading-relaxed text-[#E3DED5]"
+                  >
                     {loc.addressLines.map((line) => (
                       <span key={line} className="block">
                         {line}
                       </span>
                     ))}
                   </address>
+
+                  {/* Separate, Clearly Labeled Clickable Email & Telephone Block */}
+                  {loc.email && loc.phoneDisplay && loc.phoneHref && (
+                    <div className="mt-7 grid gap-5 border-t border-[#F3F0EA]/10 pt-6 sm:grid-cols-2">
+                      <div>
+                        <span className="block font-mono text-[10px] tracking-[0.24em] text-[#8C8578] uppercase">
+                          EMAIL
+                        </span>
+                        <a
+                          href={`mailto:${loc.email}`}
+                          data-testid="presence-email-link"
+                          className="mt-1.5 inline-block break-all py-1 font-mono text-sm text-[#F3F0EA] underline decoration-[#B08D57]/60 underline-offset-4 transition-colors hover:text-[#C9A468] hover:decoration-[#C9A468]"
+                        >
+                          {loc.email}
+                        </a>
+                      </div>
+
+                      <div>
+                        <span className="block font-mono text-[10px] tracking-[0.24em] text-[#8C8578] uppercase">
+                          TELEPHONE
+                        </span>
+                        <a
+                          href={loc.phoneHref}
+                          data-testid="presence-phone-link"
+                          className="mt-1.5 inline-block py-1 font-mono text-sm text-[#F3F0EA] underline decoration-[#B08D57]/60 underline-offset-4 transition-colors hover:text-[#C9A468] hover:decoration-[#C9A468]"
+                        >
+                          {loc.phoneDisplay}
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
+              {/* Card Footer Strip */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F3F0EA]/10 pt-5">
-                {loc.email && loc.phoneDisplay && loc.phoneHref ? (
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
-                    <a
-                      href={`mailto:${loc.email}`}
-                      className="text-[#F3F0EA] transition-colors hover:text-[#C9A468]"
-                    >
-                      {loc.email}
-                    </a>
-                    <a
-                      href={loc.phoneHref}
-                      className="text-[#B5AEA1] transition-colors hover:text-[#C9A468]"
-                    >
-                      {loc.phoneDisplay}
-                    </a>
-                  </div>
-                ) : (
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-[#8C8578] uppercase">
-                    KUTCH MINERAL PROCESSING OPERATIONS
-                  </span>
-                )}
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#8C8578] uppercase">
+                  {loc.id === "corporate-office"
+                    ? "VERIFIED CORPORATE ADDRESS · GUJARAT"
+                    : "MINERAL PROCESSING LOCATION · GUJARAT"}
+                </span>
 
                 <a
                   href={loc.mapQuery}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-testid={`location-map-${loc.id}`}
                   className="font-mono text-[11px] tracking-[0.22em] text-[#C9A468] uppercase transition-colors hover:text-[#F3F0EA]"
                 >
                   VIEW REGION ON MAP ↗

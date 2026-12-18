@@ -155,13 +155,14 @@ export function HomepageHero({ onReplayIntro }: HomepageHeroProps) {
 
       {/* Foreground Left-Anchored Editorial Composition */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-14 sm:px-10 sm:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
-        >
+        <div className="grid w-full items-end gap-10 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl lg:col-span-7"
+          >
           <p className="font-mono text-xs tracking-[0.34em] text-[#C9A468] uppercase">
             QUANTUM TERRA MINERALS™ · ESTABLISHED 1989
           </p>
@@ -208,7 +209,39 @@ export function HomepageHero({ onReplayIntro }: HomepageHeroProps) {
               </span>
             </button>
           </div>
-        </motion.div>
+          </motion.div>
+
+          <motion.aside
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden lg:col-span-5 lg:block"
+            aria-label="QTM highlights"
+          >
+            <div className="ml-auto w-full max-w-[310px] border border-[#F3F0EA]/15 bg-[#08090B]/58 p-5 backdrop-blur-md">
+              {[
+                ["1989", "Established in Gujarat"],
+                ["06", "Core mineral families"],
+                ["09", "Industrial sectors"],
+              ].map(([value, label], index) => (
+                <div
+                  key={label}
+                  className={`flex items-end justify-between gap-5 py-4 ${
+                    index > 0 ? "border-t border-[#F3F0EA]/10" : ""
+                  }`}
+                >
+                  <span className="font-editorial text-3xl font-light text-[#F3F0EA]">
+                    {value}
+                  </span>
+                  <span className="pb-1 text-right font-mono text-[10px] tracking-[0.18em] text-[#B5AEA1] uppercase">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.aside>
+        </div>
       </div>
 
       {/* Bottom Architectural Metadata & Playback Controls Strip */}

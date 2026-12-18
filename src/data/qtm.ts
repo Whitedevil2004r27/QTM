@@ -51,24 +51,25 @@ export const HOMEPAGE_NAV_LINKS = [
 
 export const QTM_MINERALS: readonly MineralCategory[] = [
   {
-    id: "china-clay-kaolin",
-    slug: "china-clay-kaolin",
+    id: "kaolin",
+    slug: "kaolin",
     index: "01",
     name: "China Clay / Kaolin",
-    subtitle: "Hydrous & Calcined Kaolin Heritage",
+    subtitle: "Industrial Clay Mineral",
     image: "/images/minerals/kaolin.jpg",
-    imageAlt: "Raw high-purity chalky white China Clay / Kaolin specimen on dark slate",
+    imageAlt:
+      "Natural white China Clay / Kaolin mineral specimen with fine matte clay texture",
     summary:
-      "QTM's foundational mineral since 1989 in Gujarat—processed into consistent hydrous and calcined grades for demanding industrial formulations.",
+      "Kaolin is an industrial clay used in ceramics, paper, coatings and other manufacturing applications.",
     mineralogicalNotes:
-      "A fine-grained aluminosilicate clay mineral valued across manufacturing for whiteness, controlled particle morphology, chemical inertness, and thermal stability.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
       "Ceramics & Sanitaryware",
       "Paper & Packaging",
       "Paints & Coatings",
-      "Rubber & Elastomers",
+      "Rubber & Plastics",
       "Fiberglass & Composites",
-      "Construction & Cement",
+      "Construction & Refractories",
     ],
   },
   {
@@ -76,18 +77,17 @@ export const QTM_MINERALS: readonly MineralCategory[] = [
     slug: "bentonite",
     index: "02",
     name: "Bentonite",
-    subtitle: "Swelling Montmorillonite Clay",
+    subtitle: "Industrial Clay Mineral",
     image: "/images/minerals/bentonite.jpg",
-    imageAlt: "Raw textured natural Bentonite clay mineral lumps on dark stone",
+    imageAlt: "Natural earthy Bentonite clay mineral specimen with layered texture",
     summary:
-      "High-swelling absorbent clay processed for binding strength, rheological control, and sealing performance in industrial and civil applications.",
+      "Bentonite is a versatile clay mineral used in selected foundry, industrial and other applications.",
     mineralogicalNotes:
-      "Composed predominantly of montmorillonite platelets capable of water absorption, thixotropic gel formation, and dependable green bonding strength.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
       "Foundry & Metallurgy",
-      "Construction & Civil Engineering",
-      "Oilfield & Drilling Fluids",
-      "Agriculture & Soil Conditioning",
+      "Construction & Refractories",
+      "Agriculture & Specialty",
     ],
   },
   {
@@ -95,18 +95,18 @@ export const QTM_MINERALS: readonly MineralCategory[] = [
     slug: "silica-sand",
     index: "03",
     name: "Silica Sand",
-    subtitle: "Classified Industrial Quartz Sand",
+    subtitle: "Silica Mineral",
     image: "/images/minerals/silica-sand.jpg",
-    imageAlt: "Washed fine crystalline Silica Sand grains on dark obsidian surface",
+    imageAlt: "Detailed Silica Sand grains with quartz-rich sand texture",
     summary:
-      "High-purity washed and classified quartz sand tailored for glassmaking, foundry molding, and architectural building materials.",
+      "Silica sand is used in glass manufacturing, foundry operations and other industrial applications.",
     mineralogicalNotes:
-      "Granular silicon dioxide prepared through washing, screening, and sizing to deliver consistent grain distribution and refractory stability.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
       "Glass & Glazing",
       "Foundry & Metallurgy",
-      "Construction & Engineered Mortars",
-      "Filtration & Industrial Media",
+      "Construction & Refractories",
+      "Fiberglass & Composites",
     ],
   },
   {
@@ -114,17 +114,16 @@ export const QTM_MINERALS: readonly MineralCategory[] = [
     slug: "bauxite",
     index: "04",
     name: "Bauxite",
-    subtitle: "Alumina-Bearing Mineral Ore",
+    subtitle: "Aluminium-Bearing Mineral",
     image: "/images/minerals/bauxite.jpg",
-    imageAlt: "Natural rust-ochre pisolitic Bauxite mineral ore specimen on dark slate",
+    imageAlt: "Natural reddish-brown Bauxite ore mineral specimen on dark slate",
     summary:
-      "Naturally occurring alumina-rich mineral sourced and prepared for high-temperature refractory, cementitious, and ceramic applications.",
+      "Bauxite is an aluminium-bearing mineral resource used in alumina production and selected refractory applications.",
     mineralogicalNotes:
-      "Recognizable by its pisolitic iron-alumina matrix, selected and processed to support refractory linings, abrasive blends, and industrial cements.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
-      "Refractories & High-Temperature Linings",
-      "Construction & Specialty Cement",
-      "Metallurgy & Abrasives",
+      "Construction & Refractories",
+      "Foundry & Metallurgy",
     ],
   },
   {
@@ -132,18 +131,16 @@ export const QTM_MINERALS: readonly MineralCategory[] = [
     slug: "ball-clay",
     index: "05",
     name: "Ball Clay",
-    subtitle: "High-Plasticity Sedimentary Clay",
+    subtitle: "Industrial Clay Mineral",
     image: "/images/minerals/ball-clay.jpg",
-    imageAlt: "Smooth fine-grained warm grey Ball Clay sedimentary mineral specimen",
+    imageAlt: "Natural fine-textured Ball Clay mineral specimen on dark stone",
     summary:
-      "Fine-grained sedimentary clay offering exceptional plasticity, workability, and dry strength for precision ceramic and tile bodies.",
+      "Ball clay is a plastic clay used in ceramic bodies and related manufacturing applications.",
     mineralogicalNotes:
-      "Blended with kaolin and silica minerals to provide green-body flexibility, clean casting behavior, and dependable firing consistency.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
       "Ceramics & Sanitaryware",
-      "Architectural Tiles",
-      "Tableware & Porcelain",
-      "Refractories & Insulators",
+      "Construction & Refractories",
     ],
   },
   {
@@ -151,18 +148,19 @@ export const QTM_MINERALS: readonly MineralCategory[] = [
     slug: "quartz",
     index: "06",
     name: "Quartz",
-    subtitle: "Crystalline Industrial Silica",
+    subtitle: "Silica Mineral",
     image: "/images/minerals/quartz.jpg",
-    imageAlt: "Natural translucent crystalline white Quartz mineral cluster on dark slate",
+    imageAlt: "Natural Quartz mineral specimen with detailed crystalline texture",
     summary:
-      "Lustrous crystalline silica processed into controlled lump, grit, and micronized forms for high-clarity and high-hardness industrial uses.",
+      "Quartz is a silica mineral used in glass, ceramics and other industrial applications.",
     mineralogicalNotes:
-      "Characterized by natural hardness, low thermal expansion, and optical clarity—suited to engineered stone, glass, paints, and electronics ceramics.",
+      "General mineral information only. Contact QTM for product specifications.",
     primarySectors: [
-      "Glass & Engineered Surfaces",
-      "Ceramics & Glazes",
-      "Paints & Functional Coatings",
-      "Foundry & Industrial Fillers",
+      "Glass & Glazing",
+      "Ceramics & Sanitaryware",
+      "Paints & Coatings",
+      "Rubber & Plastics",
+      "Fiberglass & Composites",
     ],
   },
 ] as const;
@@ -350,6 +348,9 @@ export interface CompanyLocation {
   title: string;
   addressLines: readonly string[];
   regionLabel: string;
+  contextImage: string;
+  contextImageAlt: string;
+  contextBadge: string;
   placeholderLabel: string;
   email?: string;
   phoneDisplay?: string;
@@ -502,6 +503,266 @@ export const QTM_VALUES: readonly CompanyValue[] = [
   },
 ] as const;
 
+export interface MineralExplorerDetail {
+  id: string;
+  slug: string;
+  index: string;
+  name: string;
+  category: string;
+  image: string;
+  imageAlt: string;
+  gallerySummary: string;
+  overview: string;
+  applicationContextNote: string;
+  typicalApplications: readonly string[];
+  relatedIndustries: readonly string[];
+  availableGradesNote: string;
+  technicalSpecificationsNote: string;
+}
+
+export interface BrandedProductLine {
+  id: string;
+  index: string;
+  name: string;
+  applicationDomain: string;
+  description: string;
+}
+
+export const QTM_MINERAL_GALLERY: readonly MineralExplorerDetail[] = [
+  {
+    id: "kaolin",
+    slug: "kaolin",
+    index: "01",
+    name: "China Clay / Kaolin",
+    category: "INDUSTRIAL CLAY MINERAL",
+    image: "/images/minerals/kaolin.jpg",
+    imageAlt:
+      "Natural white China Clay / Kaolin mineral specimen with fine clay texture",
+    gallerySummary:
+      "Kaolin is an industrial clay used in ceramics, paper, coatings and other manufacturing applications.",
+    overview:
+      "Kaolin (China Clay) has been part of Quantum Terra Minerals' activity in Gujarat since 1989. Across industry generally, kaolin is utilized as an industrial clay mineral in ceramics, paper, coatings, and related manufacturing sectors. Specific material availability and parameters depend on customer requirements—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Ceramics and sanitaryware manufacturing",
+      "Paper and packaging manufacturing",
+      "Coatings and paint formulations",
+      "Other industrial manufacturing applications",
+    ],
+    relatedIndustries: [
+      "Ceramics & Sanitaryware",
+      "Paper & Packaging",
+      "Paints & Coatings",
+      "Rubber & Plastics",
+      "Fiberglass & Composites",
+      "Construction & Refractories",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+  {
+    id: "bentonite",
+    slug: "bentonite",
+    index: "02",
+    name: "Bentonite",
+    category: "INDUSTRIAL CLAY MINERAL",
+    image: "/images/minerals/bentonite.jpg",
+    imageAlt:
+      "Natural bentonite clay specimen with earthy mineral layers",
+    gallerySummary:
+      "Bentonite is a versatile clay mineral used in selected foundry, industrial and other applications.",
+    overview:
+      "Bentonite entered Quantum Terra Minerals' mineral portfolio during the company's 1995 expansion. Across industry generally, bentonite is recognized as a versatile clay mineral used in selected foundry, industrial, and other applications. Specific product availability and parameters vary by requirement—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Selected foundry applications",
+      "Selected civil and construction uses",
+      "Selected industrial applications",
+      "Other clay-based commercial uses",
+    ],
+    relatedIndustries: [
+      "Foundry & Metallurgy",
+      "Construction & Refractories",
+      "Agriculture & Specialty",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+  {
+    id: "silica-sand",
+    slug: "silica-sand",
+    index: "03",
+    name: "Silica Sand",
+    category: "SILICA MINERAL",
+    image: "/images/minerals/silica-sand.jpg",
+    imageAlt:
+      "Detailed silica sand grains with quartz-rich sand texture",
+    gallerySummary:
+      "Silica sand is used in glass manufacturing, foundry operations and other industrial applications.",
+    overview:
+      "Silica sand is offered within Quantum Terra Minerals' industrial mineral range. Across general manufacturing, silica sand is used in glass manufacturing, foundry operations, and other industrial applications. Specific material options and technical parameters are supplied upon enquiry—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Glass manufacturing applications",
+      "Foundry operations",
+      "Selected construction and building material uses",
+      "Other industrial silica applications",
+    ],
+    relatedIndustries: [
+      "Glass & Glazing",
+      "Foundry & Metallurgy",
+      "Construction & Refractories",
+      "Fiberglass & Composites",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+  {
+    id: "bauxite",
+    slug: "bauxite",
+    index: "04",
+    name: "Bauxite",
+    category: "ALUMINIUM-BEARING MINERAL",
+    image: "/images/minerals/bauxite.jpg",
+    imageAlt:
+      "Natural reddish-brown bauxite ore specimen on dark slate",
+    gallerySummary:
+      "Bauxite is an aluminium-bearing mineral resource used in alumina production and selected refractory applications.",
+    overview:
+      "Bauxite is an aluminium-bearing mineral resource included in Quantum Terra Minerals' industrial mineral range. In general industrial practice, bauxite is used in alumina production and selected refractory applications. Specific material characteristics and availability are confirmed directly—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Alumina production",
+      "Selected refractory applications",
+      "Selected industrial and metallurgical uses",
+    ],
+    relatedIndustries: [
+      "Construction & Refractories",
+      "Foundry & Metallurgy",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+  {
+    id: "ball-clay",
+    slug: "ball-clay",
+    index: "05",
+    name: "Ball Clay",
+    category: "INDUSTRIAL CLAY MINERAL",
+    image: "/images/minerals/ball-clay.jpg",
+    imageAlt:
+      "Natural fine-textured ball clay specimen on dark stone",
+    gallerySummary:
+      "Ball clay is a plastic clay used in ceramic bodies and related manufacturing applications.",
+    overview:
+      "Ball clay was introduced to Quantum Terra Minerals' portfolio in 1995. In general industrial practice, ball clay is a sedimentary clay mineral used in ceramic bodies and related manufacturing applications. Specific material parameters are provided on request—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Ceramic bodies and sanitaryware",
+      "Tile and tableware manufacturing",
+      "Related ceramic and clay-body applications",
+    ],
+    relatedIndustries: [
+      "Ceramics & Sanitaryware",
+      "Construction & Refractories",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+  {
+    id: "quartz",
+    slug: "quartz",
+    index: "06",
+    name: "Quartz",
+    category: "SILICA MINERAL",
+    image: "/images/minerals/quartz.jpg",
+    imageAlt:
+      "Natural quartz mineral specimen with detailed crystalline texture",
+    gallerySummary:
+      "Quartz is a silica mineral used in glass, ceramics and other industrial applications.",
+    overview:
+      "Quartz is a silica mineral included in Quantum Terra Minerals' industrial mineral range. In general industry, quartz is used in glass, ceramics, and other industrial applications. Specific forms and technical documentation are provided directly—contact QTM for product specifications.",
+    applicationContextNote:
+      "General mineral application context only; not a QTM product performance guarantee.",
+    typicalApplications: [
+      "Glass manufacturing applications",
+      "Ceramics and glazing applications",
+      "Selected coatings and industrial filler uses",
+      "Other industrial silica applications",
+    ],
+    relatedIndustries: [
+      "Glass & Glazing",
+      "Ceramics & Sanitaryware",
+      "Paints & Coatings",
+      "Rubber & Plastics",
+      "Fiberglass & Composites",
+    ],
+    availableGradesNote: "Contact QTM for product specifications.",
+    technicalSpecificationsNote: "Contact QTM for product specifications.",
+  },
+] as const;
+
+export function getMineralBySlug(slug: string): MineralExplorerDetail | undefined {
+  const normalized = slug === "china-clay-kaolin" ? "kaolin" : slug;
+  return QTM_MINERAL_GALLERY.find((m) => m.slug === normalized);
+}
+
+export const QTM_BRANDED_PRODUCTS: readonly BrandedProductLine[] = [
+  {
+    id: "qtm-ceramelite",
+    index: "01",
+    name: "QTM CeramElite™",
+    applicationDomain: "CERAMICS APPLICATIONS",
+    description:
+      "Verified QTM branded product line associated with ceramic manufacturing applications.",
+  },
+  {
+    id: "qtm-paperbright",
+    index: "02",
+    name: "QTM PaperBright™",
+    applicationDomain: "PAPER APPLICATIONS",
+    description:
+      "Verified QTM branded product line associated with paper industry applications.",
+  },
+  {
+    id: "qtm-coatpro",
+    index: "03",
+    name: "QTM CoatPro™",
+    applicationDomain: "COATINGS APPLICATIONS",
+    description:
+      "Verified QTM branded product line associated with paint and coating applications.",
+  },
+  {
+    id: "qtm-polyshield",
+    index: "04",
+    name: "QTM PolyShield™",
+    applicationDomain: "POLYMER APPLICATIONS",
+    description:
+      "Verified QTM branded product line associated with polymer and plastics applications.",
+  },
+  {
+    id: "qtm-rubbertech",
+    index: "05",
+    name: "QTM RubberTech™",
+    applicationDomain: "RUBBER APPLICATIONS",
+    description:
+      "Verified QTM branded product line associated with rubber manufacturing applications.",
+  },
+  {
+    id: "qtm-calcinex",
+    index: "06",
+    name: "QTM CalcineX™",
+    applicationDomain: "CALCINED MINERAL RANGE",
+    description:
+      "Verified QTM branded product line associated with calcined industrial mineral applications.",
+  },
+] as const;
+
 export const QTM_LOCATIONS: readonly CompanyLocation[] = [
   {
     id: "corporate-office",
@@ -514,7 +775,11 @@ export const QTM_LOCATIONS: readonly CompanyLocation[] = [
       "Bhuj, Kutch, Gujarat 370020, India.",
     ],
     regionLabel: "BHUJ · KUTCH DISTRICT, GUJARAT",
-    placeholderLabel: "CORPORATE OFFICE PHOTOGRAPH PLACEHOLDER",
+    contextImage: "/images/editorial/gujarat-geology.jpg",
+    contextImageAlt:
+      "Illustrative geological strata landscape representing Kutch, Gujarat (not an actual photograph of the QTM corporate office)",
+    contextBadge: "REGIONAL GEOLOGICAL CONTEXT · ILLUSTRATIVE",
+    placeholderLabel: "OFFICIAL CORPORATE OFFICE PHOTOGRAPH PENDING",
     email: QTM_CONTACT.email,
     phoneDisplay: QTM_CONTACT.phoneDisplay,
     phoneHref: QTM_CONTACT.phoneHref,
@@ -528,7 +793,11 @@ export const QTM_LOCATIONS: readonly CompanyLocation[] = [
     title: "Processing Plant",
     addressLines: ["Mamuara Village, Kutch,", "Bhuj, Gujarat, India."],
     regionLabel: "MAMUARA VILLAGE · KUTCH, GUJARAT",
-    placeholderLabel: "PROCESSING PLANT PHOTOGRAPH PLACEHOLDER",
+    contextImage: "/images/minerals/kaolin.jpg",
+    contextImageAlt:
+      "Illustrative natural kaolin mineral specimen representing Kutch mineral processing operations (not an actual photograph of the QTM plant)",
+    contextBadge: "MINERAL MATERIAL CONTEXT · ILLUSTRATIVE",
+    placeholderLabel: "OFFICIAL PROCESSING PLANT PHOTOGRAPH PENDING",
     mapQuery:
       "https://www.google.com/maps/search/?api=1&query=Mamuara+Village+Bhuj+Kutch+Gujarat+India",
   },

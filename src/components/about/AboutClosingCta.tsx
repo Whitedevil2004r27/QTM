@@ -47,7 +47,7 @@ export function AboutClosingCta({ onOpenContact }: AboutClosingCtaProps) {
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              href="/#minerals"
+              href="/minerals"
               data-testid="about-cta-explore-minerals"
               className="group relative w-full overflow-hidden border border-[#C9A468] bg-[#B08D57] px-9 py-4 font-sans text-xs font-semibold tracking-[0.24em] text-[#08090B] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C6A169] hover:shadow-[0_12px_32px_rgba(176,141,87,0.3)] sm:w-auto"
             >

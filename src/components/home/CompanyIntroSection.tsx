@@ -100,9 +100,9 @@ export function CompanyIntroSection({ onOpenEnquiry }: CompanyIntroSectionProps)
         {/* Responsible Stewardship Anchor Band for Sustainability Nav Link */}
         <div
           id="sustainability"
-          className="mt-20 grid gap-8 border-t border-[#F3F0EA]/10 pt-14 md:grid-cols-3"
+          className="mt-20 grid gap-px overflow-hidden border border-[#F3F0EA]/10 bg-[#F3F0EA]/10 md:grid-cols-3"
         >
-          <div className="border-l border-[#C9A468]/60 pl-5">
+          <div className="group bg-[#08090B] p-6 transition-colors duration-500 hover:bg-[#111318] sm:p-8">
             <p className="font-mono text-[11px] tracking-[0.26em] text-[#C9A468] uppercase">
               RESPONSIBLE SOURCING
             </p>
@@ -111,7 +111,7 @@ export function CompanyIntroSection({ onOpenEnquiry }: CompanyIntroSectionProps)
             </p>
           </div>
 
-          <div className="border-l border-[#F3F0EA]/15 pl-5">
+          <div className="group bg-[#08090B] p-6 transition-colors duration-500 hover:bg-[#111318] sm:p-8">
             <p className="font-mono text-[11px] tracking-[0.26em] text-[#F3F0EA] uppercase">
               PROCESS EFFICIENCY
             </p>
@@ -120,7 +120,7 @@ export function CompanyIntroSection({ onOpenEnquiry }: CompanyIntroSectionProps)
             </p>
           </div>
 
-          <div className="border-l border-[#F3F0EA]/15 pl-5">
+          <div className="group bg-[#08090B] p-6 transition-colors duration-500 hover:bg-[#111318] sm:p-8">
             <p className="font-mono text-[11px] tracking-[0.26em] text-[#F3F0EA] uppercase">
               GLOBAL ORIENTATION
             </p>

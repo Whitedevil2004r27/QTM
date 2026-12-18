@@ -1,22 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { QTM_TIMELINE } from "@/data/qtm";
 
 export function OurJourneyTimeline() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hasMountedRef = useRef(false);
   const prefersReduced = useReducedMotion();
+
   const active = QTM_TIMELINE[activeIndex];
-  const progressPct = (activeIndex / (QTM_TIMELINE.length - 1)) * 100;
+  const progressRatio = activeIndex / (QTM_TIMELINE.length - 1);
+
+  const selectIndex = (nextIndex: number) => {
+    const bounded = Math.max(0, Math.min(QTM_TIMELINE.length - 1, nextIndex));
+    if (bounded === activeIndex) return;
+    setDirection(bounded > activeIndex ? 1 : -1);
+    setActiveIndex(bounded);
+  };
+
+  // Keep the active mobile year pill smoothly centered whenever milestone changes
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const pill = pillRefs.current[activeIndex];
+    if (pill && pill.offsetParent !== null) {
+      pill.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [activeIndex, prefersReduced]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      setActiveIndex((prev) => Math.min(QTM_TIMELINE.length - 1, prev + 1));
+      selectIndex(activeIndex + 1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      setActiveIndex((prev) => Math.max(0, prev - 1));
+      selectIndex(activeIndex - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      selectIndex(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      selectIndex(QTM_TIMELINE.length - 1);
     }
   };
 
@@ -27,7 +60,7 @@ export function OurJourneyTimeline() {
       className="relative border-t border-[#F3F0EA]/10 bg-[#14161A]/35 py-24 sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
-        {/* Section Header */}
+        {/* Section Header + Previous / Next Controls */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +80,7 @@ export function OurJourneyTimeline() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+              onClick={() => selectIndex(activeIndex - 1)}
               disabled={activeIndex === 0}
               data-testid="timeline-prev-btn"
               aria-label="Previous milestone"
@@ -55,11 +88,18 @@ export function OurJourneyTimeline() {
             >
               ← PREV
             </button>
+
+            <span
+              aria-live="polite"
+              data-testid="timeline-step-counter"
+              className="min-w-[66px] text-center font-mono text-xs tracking-[0.2em] text-[#B5AEA1]"
+            >
+              {active.index} / 07
+            </span>
+
             <button
               type="button"
-              onClick={() =>
-                setActiveIndex((prev) => Math.min(QTM_TIMELINE.length - 1, prev + 1))
-              }
+              onClick={() => selectIndex(activeIndex + 1)}
               disabled={activeIndex === QTM_TIMELINE.length - 1}
               data-testid="timeline-next-btn"
               aria-label="Next milestone"
@@ -77,7 +117,7 @@ export function OurJourneyTimeline() {
           onKeyDown={handleKeyDown}
           className="relative mt-12"
         >
-          {/* Desktop Rail Track */}
+          {/* Desktop Rail Track with GPU-Animated Brass Progress Bar */}
           <div className="hidden md:block">
             <div className="relative flex items-center justify-between pt-2 pb-4">
               {/* Background Baseline */}
@@ -85,12 +125,16 @@ export function OurJourneyTimeline() {
                 aria-hidden="true"
                 className="pointer-events-none absolute left-4 right-4 top-[19px] h-px bg-[#F3F0EA]/15"
               />
-              {/* Active Brass Fill */}
+              {/* Smoothly Animated Active Brass Fill */}
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-4 top-[19px] h-px bg-[#C9A468]"
-                style={{ width: `calc((100% - 2rem) * ${progressPct / 100})` }}
-                transition={{ duration: prefersReduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute left-4 right-4 top-[19px] h-px origin-left bg-[#C9A468]"
+                initial={false}
+                animate={{ scaleX: progressRatio }}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.48,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               />
 
               {QTM_TIMELINE.map((item, idx) => {
@@ -103,8 +147,8 @@ export function OurJourneyTimeline() {
                     role="tab"
                     aria-selected={isActive}
                     data-testid={`timeline-year-${item.year}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className="group relative z-10 flex flex-col items-center focus:outline-none"
+                    onClick={() => selectIndex(idx)}
+                    className="group relative z-10 flex flex-col items-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A468]"
                   >
                     <span
                       className={`flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 ${
@@ -141,21 +185,24 @@ export function OurJourneyTimeline() {
             </div>
           </div>
 
-          {/* Mobile Horizontal Year Pill Rail */}
+          {/* Mobile Horizontal Year Pill Rail with Auto-Centering */}
           <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
             {QTM_TIMELINE.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={item.year}
+                  ref={(el) => {
+                    pillRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   data-testid={`timeline-mobile-year-${item.year}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => selectIndex(idx)}
                   className={`shrink-0 border px-4 py-2.5 font-mono text-xs tracking-[0.2em] transition-colors ${
                     isActive
-                      ? "border-[#C9A468] bg-[#B08D57]/18 text-[#F3F0EA]"
+                      ? "border-[#C9A468] bg-[#B08D57]/20 text-[#F3F0EA]"
                       : "border-[#F3F0EA]/15 bg-[#08090B] text-[#B5AEA1]"
                   }`}
                 >
@@ -166,20 +213,41 @@ export function OurJourneyTimeline() {
           </div>
         </div>
 
-        {/* Active Milestone Editorial Stage */}
+        {/* Active Milestone Editorial Stage with Directional Motion */}
         <div
           role="tabpanel"
           aria-live="polite"
           data-testid="timeline-active-panel"
-          className="mt-8 border border-[#F3F0EA]/12 bg-[#08090B] p-8 sm:p-12 lg:p-16"
+          className="relative mt-8 overflow-hidden border border-[#F3F0EA]/12 bg-[#08090B] p-8 sm:p-12 lg:p-16"
         >
-          <AnimatePresence mode="wait">
+          {/* Subtle Top Progress Indicator Strip inside Stage */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-[#B08D57] to-[#C9A468]"
+            initial={false}
+            animate={{ scaleX: (activeIndex + 1) / QTM_TIMELINE.length }}
+            transition={{
+              duration: prefersReduced ? 0 : 0.45,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          />
+
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={active.year}
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              custom={direction}
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { opacity: 0, x: direction * 28 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: direction * -22 }
+              }
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
               {/* Monumental Year Plate */}
@@ -213,7 +281,7 @@ export function OurJourneyTimeline() {
               <button
                 key={item.year}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => selectIndex(idx)}
                 data-testid={`timeline-card-${item.year}`}
                 className={`group flex flex-col justify-between p-5 text-left transition-colors duration-300 ${
                   isActive

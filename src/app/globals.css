@@ -24,12 +24,36 @@ html {
   background-color: var(--qtm-black);
   color: var(--qtm-bone);
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
   background-color: var(--qtm-black);
   color: var(--qtm-bone);
   overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(176, 141, 87, 0.32);
+  color: var(--qtm-bone);
+}
+
+.qtm-mineral-card {
+  isolation: isolate;
+}
+
+.qtm-mineral-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color 500ms ease;
+}
+
+.qtm-mineral-card:hover::after {
+  border-color: rgba(201, 164, 104, 0.55);
 }
 
 /* Custom sleek dark scrollbar */

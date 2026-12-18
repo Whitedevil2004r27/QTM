@@ -3,11 +3,21 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { QTM_CONTACT, QTM_INDUSTRIES, QTM_MINERALS } from "@/data/qtm";
+import { QTM_INDUSTRIES_CATALOG } from "@/data/industries";
+
+const ALL_INDUSTRY_OPTIONS: readonly string[] = Array.from(
+  new Set([
+    ...QTM_INDUSTRIES_CATALOG.map((i) => i.name),
+    ...QTM_INDUSTRIES.map((i) => i.name),
+  ])
+);
 
 interface EnquiryDrawerProps {
   open: boolean;
   initialMineral?: string;
   initialIndustry?: string;
+  initialPurpose?: string;
+  initialProductLine?: string;
   onClose: () => void;
 }
 
@@ -15,6 +25,8 @@ export function EnquiryDrawer({
   open,
   initialMineral = "",
   initialIndustry = "",
+  initialPurpose = "",
+  initialProductLine = "",
   onClose,
 }: EnquiryDrawerProps) {
   const [name, setName] = useState("");
@@ -34,6 +46,44 @@ export function EnquiryDrawer({
 
   useEffect(() => {
     if (!open) return;
+    const purposeLower = initialPurpose.toLowerCase();
+    if (initialProductLine) {
+      setNotes(
+        `Please share product specifications and availability details for ${initialProductLine}.`
+      );
+    } else if (purposeLower.includes("sample") && initialMineral) {
+      setNotes(
+        `Please connect with me regarding a mineral sample request for ${initialMineral}.`
+      );
+    } else if (purposeLower.includes("specification") && initialMineral) {
+      setNotes(
+        `Please share available product specifications for ${initialMineral}.`
+      );
+    } else if (purposeLower.includes("technical") && initialMineral) {
+      setNotes(
+        `Please connect me with QTM's technical team regarding ${initialMineral}.`
+      );
+    } else if (purposeLower.includes("specification")) {
+      setNotes(
+        "Please share product specifications and discuss suitable mineral options for our industrial requirement."
+      );
+    } else if (purposeLower.includes("technical") && initialIndustry) {
+      setNotes(
+        `Please connect me with QTM's technical team to discuss mineral options for the ${initialIndustry}.`
+      );
+    } else if (initialIndustry && !initialMineral) {
+      setNotes(
+        `Please connect with me to discuss industrial mineral requirements for the ${initialIndustry}.`
+      );
+    } else if (purposeLower.includes("technical")) {
+      setNotes(
+        "Please connect me with QTM's technical team to discuss our industrial mineral requirements."
+      );
+    }
+  }, [open, initialPurpose, initialMineral, initialIndustry, initialProductLine]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -42,14 +92,17 @@ export function EnquiryDrawer({
   }, [open, onClose]);
 
   const composed = useMemo(() => {
-    const subjectParts = ["Mineral Enquiry"];
-    if (mineral) subjectParts.push(mineral);
+    const subjectParts = [initialPurpose || "Mineral Enquiry"];
+    if (initialProductLine) subjectParts.push(initialProductLine);
+    else if (mineral) subjectParts.push(mineral);
     else if (industry) subjectParts.push(industry);
     const subject = subjectParts.join(" — ");
 
     const lines = [
       "Hello Quantum Terra Minerals Team,",
       "",
+      `Request Type: ${initialPurpose || "General Enquiry"}`,
+      ...(initialProductLine ? [`Product Line: ${initialProductLine}`] : []),
       `Name: ${name || "(Not provided)"}`,
       `Company: ${company || "(Not provided)"}`,
       `Mineral Category: ${mineral || "General Mineral Portfolio"}`,
@@ -64,7 +117,7 @@ export function EnquiryDrawer({
     )}&body=${encodeURIComponent(body)}`;
 
     return { subject, body, mailtoHref };
-  }, [name, company, mineral, industry, notes]);
+  }, [name, company, mineral, industry, notes, initialPurpose, initialProductLine]);
 
   const handleCopy = async () => {
     const text = `To: ${QTM_CONTACT.email}\nSubject: ${composed.subject}\n\n${composed.body}`;
@@ -107,10 +160,10 @@ export function EnquiryDrawer({
             <div className="flex items-start justify-between gap-4 border-b border-[#F3F0EA]/10 pb-6">
               <div>
                 <p className="font-mono text-[11px] tracking-[0.28em] text-[#C9A468] uppercase">
-                  DIRECT ENQUIRY COMPOSER
+                  {initialPurpose ? initialPurpose.toUpperCase() : "DIRECT ENQUIRY COMPOSER"}
                 </p>
                 <h2 className="mt-2 font-editorial text-3xl font-light text-[#F3F0EA]">
-                  Request an Enquiry
+                  {initialProductLine || initialPurpose || "Request an Enquiry"}
                 </h2>
               </div>
               <button
@@ -196,9 +249,9 @@ export function EnquiryDrawer({
                     className="mt-2 w-full border border-[#F3F0EA]/15 bg-[#14161A] px-3.5 py-3 text-sm text-[#F3F0EA] focus:border-[#C9A468] focus:outline-none"
                   >
                     <option value="">Select Industry</option>
-                    {QTM_INDUSTRIES.map((i) => (
-                      <option key={i.id} value={i.name}>
-                        {i.name}
+                    {ALL_INDUSTRY_OPTIONS.map((industryName) => (
+                      <option key={industryName} value={industryName}>
+                        {industryName}
                       </option>
                     ))}
                   </select>
@@ -223,8 +276,20 @@ export function EnquiryDrawer({
               </div>
             </div>
 
-            {/* Honest Direct Contact Actions (no fake backend submission) */}
+            {/* Honest Direct Contact Actions (Backend Form Submission Explicitly Marked Pending) */}
             <div className="mt-8 space-y-3 border-t border-[#F3F0EA]/10 pt-6">
+              <div
+                data-testid="enquiry-backend-notice"
+                className="border border-[#B08D57]/30 bg-[#14161A]/75 px-4 py-3 font-mono text-[10px] leading-relaxed tracking-[0.14em] text-[#B5AEA1]"
+              >
+                <span className="block tracking-[0.2em] text-[#C9A468] uppercase">
+                  DIRECT EMAIL ENQUIRY · SERVER FORM BACKEND PENDING INTEGRATION
+                </span>
+                <span className="mt-1 block">
+                  No automated form submission is active yet. Use the direct email client link, copy the draft below, or call QTM directly.
+                </span>
+              </div>
+
               <a
                 href={composed.mailtoHref}
                 data-testid="enquiry-mailto-link"

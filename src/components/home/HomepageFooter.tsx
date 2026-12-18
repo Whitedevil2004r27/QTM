@@ -3,18 +3,18 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HOMEPAGE_NAV_LINKS, QTM_CONTACT } from "@/data/qtm";
+import { HOMEPAGE_NAV_LINKS, QTM_CONTACT, QTM_LOCATIONS } from "@/data/qtm";
 
 interface HomepageFooterProps {
   onReplayIntro?: () => void;
-  mode?: "home" | "about";
+  mode?: "home" | "about" | "minerals" | "industries";
 }
 
 export function HomepageFooter({
   onReplayIntro,
   mode = "home",
 }: HomepageFooterProps) {
-  const isAboutPage = mode === "about";
+  const isSubpage = mode !== "home";
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -78,7 +78,21 @@ export function HomepageFooter({
                     >
                       {item.label}
                     </Link>
-                  ) : isAboutPage ? (
+                  ) : item.id === "minerals" ? (
+                    <Link
+                      href="/minerals"
+                      className="text-sm text-[#B5AEA1] transition-colors hover:text-[#F3F0EA]"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : item.id === "industries" ? (
+                    <Link
+                      href="/industries"
+                      className="text-sm text-[#B5AEA1] transition-colors hover:text-[#F3F0EA]"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : isSubpage ? (
                     <Link
                       href={`/${item.href}`}
                       className="text-sm text-[#B5AEA1] transition-colors hover:text-[#F3F0EA]"
@@ -107,22 +121,34 @@ export function HomepageFooter({
             <p className="font-mono text-[11px] tracking-[0.26em] text-[#C9A468] uppercase">
               CORPORATE OFFICE
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#B5AEA1]">
-              {QTM_CONTACT.address}
-            </p>
-            <div className="mt-4 space-y-1.5 font-mono text-xs">
+            <address className="mt-4 space-y-1 not-italic text-sm leading-relaxed text-[#D8D3C9]">
+              {QTM_LOCATIONS[0].addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+            <div className="mt-5 space-y-3 border-t border-[#F3F0EA]/10 pt-4">
               <div>
+                <span className="block font-mono text-[10px] tracking-[0.24em] text-[#8C8578] uppercase">
+                  EMAIL
+                </span>
                 <a
                   href={`mailto:${QTM_CONTACT.email}`}
-                  className="text-[#F3F0EA] transition-colors hover:text-[#C9A468]"
+                  data-testid="footer-email-link"
+                  className="mt-1 inline-block py-0.5 font-mono text-xs text-[#F3F0EA] transition-colors hover:text-[#C9A468]"
                 >
                   {QTM_CONTACT.email}
                 </a>
               </div>
               <div>
+                <span className="block font-mono text-[10px] tracking-[0.24em] text-[#8C8578] uppercase">
+                  TELEPHONE
+                </span>
                 <a
                   href={QTM_CONTACT.phoneHref}
-                  className="text-[#B5AEA1] transition-colors hover:text-[#C9A468]"
+                  data-testid="footer-phone-link"
+                  className="mt-1 inline-block py-0.5 font-mono text-xs text-[#D8D3C9] transition-colors hover:text-[#C9A468]"
                 >
                   {QTM_CONTACT.phoneDisplay}
                 </a>

@@ -2,7 +2,20 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { QTM_INDUSTRIES } from "@/data/qtm";
+
+const HOME_TO_INDUSTRY_SLUG: Record<string, string> = {
+  ceramics: "ceramic",
+  paper: "paper",
+  "paints-coatings": "paint-coating",
+  "rubber-polymers": "rubber",
+  fiberglass: "fiberglass",
+  "foundry-metallurgy": "foundry",
+  glass: "ceramic",
+  construction: "construction-chemicals",
+  "agriculture-cosmetics": "agriculture",
+};
 
 interface IndustriesSectionProps {
   onEnquireIndustry: (industryName: string) => void;
@@ -44,9 +57,18 @@ export function IndustriesSection({ onEnquireIndustry }: IndustriesSectionProps)
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#B5AEA1]">
-            Engineered mineral consistency supporting performance, rheology, thermal resistance, and structural integrity across core global manufacturing sectors.
-          </p>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <p className="max-w-md text-sm leading-relaxed text-[#B5AEA1] lg:text-right">
+              Engineered mineral consistency supporting performance, rheology, thermal resistance, and structural integrity across core global manufacturing sectors.
+            </p>
+            <Link
+              href="/industries"
+              data-testid="home-explore-all-industries"
+              className="font-mono text-[11px] tracking-[0.22em] text-[#C9A468] uppercase transition-colors hover:text-[#F3F0EA]"
+            >
+              EXPLORE ALL 20 INDUSTRIES →
+            </Link>
+          </div>
         </motion.div>
 
         {/* Mobile / Tablet Horizontal Selector Pills (clean hidden scrollbar) */}
@@ -194,9 +216,14 @@ export function IndustriesSection({ onEnquireIndustry }: IndustriesSectionProps)
                       </span>
                     </button>
 
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-[#8C8578]">
-                      Sector slug: /{activeSector.slug}
-                    </span>
+                    <Link
+                      href={`/industries/${
+                        HOME_TO_INDUSTRY_SLUG[activeSector.slug] ?? "ceramic"
+                      }`}
+                      className="font-mono text-[11px] tracking-[0.18em] text-[#B5AEA1] uppercase transition-colors hover:text-[#C9A468]"
+                    >
+                      EXPLORE SECTOR PAGE →
+                    </Link>
                   </div>
                 </motion.div>
               </AnimatePresence>
